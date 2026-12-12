@@ -92,6 +92,8 @@ th:last-child, td:last-child { padding-right: 19px; }
 thead th { padding-top: 8px; padding-bottom: 8px; background: var(--shade); color: var(--muted); font-weight: 600; font-size: .78rem; }
 tbody th { font-weight: 650; }
 .meal-table td, .meal-table tbody th { height: 57px; }
+.meal-table tfoot { background: var(--shade); font-weight: 650; }
+.meal-table tfoot td { height: auto; }
 .time, .number, .mobile-service { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cutoff-status { margin-left: 7px; color: var(--muted); font-size: .75rem; }
 .number, .meal-action { text-align: right; }
@@ -146,6 +148,8 @@ dd { font-size: .9rem; }
   .meal-table .service-column { display: none; }
   .mobile-service, .cutoff-status { display: block; margin: 2px 0 0; color: var(--muted); font-size: .72rem; font-weight: 400; }
   .meal-action { min-width: auto; }
+  .daily-heading:has(.register-actions) { align-items: flex-start; flex-direction: column; }
+  .register-actions { justify-content: flex-start; }
   .invite-form { grid-template-columns: 1fr; }
   .title-actions > .button { margin-top: 0; }
   .auth-form { padding: 22px; }

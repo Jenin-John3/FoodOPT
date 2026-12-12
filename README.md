@@ -9,7 +9,7 @@ FoodOPT lets hostel students tell the canteen which meals they plan to skip. The
 1. **Register the hostel.** A server operator runs the setup command to create the organization, set its time zone, and create its first administrator. The command prints a randomly generated initial password.
 2. **Invite members.** The administrator uses **Members** to add each verified member’s email and assign their role. The member opens **Activate your account** and uses their email and single-use invite code to set a password. Invites expire after 72 hours.
 3. **Record a choice.** A student opens **My meals**, picks a date, and opts out before the meal’s cutoff. They can undo the choice up to the cutoff. The app plans for today and the following six days.
-4. **Plan portions.** Canteen staff open the **Kitchen register** and choose the date. For each meal, portions equal active students minus opt-outs. Staff can refresh the totals or print the register. The kitchen sees counts, and the student’s choices stay in their own meal view.
+4. **Plan portions.** Canteen staff open the **Kitchen register** and choose the date. For each meal, portions equal active students minus opt-outs. Staff can see the daily total, download meal counts as CSV, or print the register. The kitchen sees counts, and the student’s choices stay in their own meal view.
 5. **Manage access.** Members can change their password on **Security**. Administrators can disable or restore member access. Disabling a member revokes their sessions and any pending invite immediately.
 
 ## How the frontend and backend work

@@ -6,6 +6,22 @@ function calendarDate(value, options) {
   return new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'UTC' }).format(new Date(`${value}T12:00:00Z`));
 }
 
+function exportRegister(board, timeZone) {
+  const rows = [
+    ['Date', 'Time zone', 'Meal', 'Serving time', 'Cutoff', 'Active students', 'Opt-outs', 'Portions to prepare'],
+    ...board.meals.map(meal => [
+      board.date, timeZone, meal.name, meal.service, meal.deadline, board.students, meal.skipped, meal.expected
+    ])
+  ];
+  const csv = rows.map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `foodopt-kitchen-${board.date}.csv`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function MealRow({ meal, student, busy, onChange }) {
   return <tr>
     <th scope="row">
@@ -41,6 +57,10 @@ export function MealBoard({ member }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const totals = board && !student && board.meals.reduce(
+    (daily, meal) => ({ skipped: daily.skipped + meal.skipped, expected: daily.expected + meal.expected }),
+    { skipped: 0, expected: 0 }
+  );
 
   useEffect(() => {
     let mounted = true;
@@ -114,10 +134,14 @@ export function MealBoard({ member }) {
         <div className="daily-heading">
           <div>
             <h2>{calendarDate(board.date, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
-            <p className="muted">{student ? 'All times local to your canteen' : `${board.students} active ${board.students === 1 ? 'student' : 'students'} in the register`}</p>
+            <p className="muted">
+              {!student && `${board.students} active ${board.students === 1 ? 'student' : 'students'} · `}
+              {member.timeZone.replaceAll('_', ' ')}
+            </p>
           </div>
           {!student && <div className="register-actions">
             <button type="button" className="button small" onClick={refresh} disabled={loading}>Refresh counts</button>
+            <button type="button" className="button small" onClick={() => exportRegister(board, member.timeZone)} disabled={loading}>Download CSV</button>
             <button type="button" className="button small" onClick={() => window.print()} disabled={loading}>Print</button>
           </div>}
         </div>
@@ -136,6 +160,15 @@ export function MealBoard({ member }) {
           <tbody>
             {board.meals.map(meal => <MealRow key={meal.id} meal={meal} student={student} busy={busy || loading} onChange={() => changeMeal(meal)} />)}
           </tbody>
+          {totals && <tfoot>
+            <tr>
+              <th scope="row">Daily total</th>
+              <td className="service-column"></td>
+              <td></td>
+              <td className="number">{totals.skipped}</td>
+              <td className="number expected">{totals.expected}</td>
+            </tr>
+          </tfoot>}
         </table>
       </section>
     </>}
