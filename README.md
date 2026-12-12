@@ -2,6 +2,8 @@
 
 FoodOPT lets hostel students tell the canteen which meals they plan to skip. The kitchen sees how many portions to prepare for breakfast, lunch, and dinner.
 
+[Open the hosted FoodOPT demo](https://foodopt.alwaysdata.net/)
+
 ## Working flow
 
 1. **Register the hostel.** A server operator runs the setup command to create the organization, set its time zone, and create its first administrator. The command prints a randomly generated initial password.
@@ -74,8 +76,9 @@ The personal Free plan supports Node.js 24 sites with persistent storage and HTT
    git clone https://github.com/Jenin-John3/FoodOPT.git
    cd FoodOPT
    npm ci
-   npm run build
    ```
+
+   Build the frontend locally with `npm ci` and `npm run build`, then upload it with `scp -r dist ACCOUNT@ssh-ACCOUNT.alwaysdata.net:FoodOPT/`. The Free plan can run the app even when its memory limit stops the Vite build.
 
 3. Create the first organization and admin on the host. Save the generated password privately.
 
@@ -84,7 +87,7 @@ The personal Free plan supports Node.js 24 sites with persistent storage and HTT
    FOODOPT_DB="$HOME/foodopt-data/foodopt.sqlite" npm run setup -- "Maple Hall Hostel" admin@college.edu "Asia/Kolkata"
    ```
 
-4. In **Web → Sites**, create a Node.js site on your `alwaysdata.net` address. Set the working directory to `/home/ACCOUNT/FoodOPT` and the command to `node server/index.js`. Enable the setting that redirects HTTP to HTTPS. The host supplies the listening address and port.
+4. In **Web → Sites**, configure your `alwaysdata.net` address as a Node.js site. Select Node.js 24, enter `FoodOPT` as the working directory relative to the account’s home folder, and set the command to `node server/index.js`. Enable the setting that redirects HTTP to HTTPS. The host supplies the listening address and port.
 5. Set the following site environment variables, replacing `ACCOUNT` with your alwaysdata account name. The trusted proxy setting is for alwaysdata’s single reverse proxy, which replaces forwarded headers. [Proxy documentation](https://help.alwaysdata.com/en/docs/web-hosting/sites/http-stack/)
 
    ```text
@@ -93,4 +96,4 @@ The personal Free plan supports Node.js 24 sites with persistent storage and HTT
    FOODOPT_DB=/home/ACCOUNT/foodopt-data/foodopt.sqlite
    ```
 
-For later updates, pull the new commit, run `npm ci` and `npm run build`, then restart the site. Keep the same `FOODOPT_DB` path across deployments.
+For later updates, pull the new commit, run `npm ci` on the host, rebuild and upload `dist`, then restart the site. Keep the same `FOODOPT_DB` path across deployments.
